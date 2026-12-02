@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <title>LoRa Rocket Telemetry</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="eyebrow">LOCAL TELEMETRY LINK</span><h1>Rocket telemetry</h1></div>
+    <div class="connect-area"><span id="linkState" class="state offline"><i></i>Disconnected</span><button id="connectBtn">Connect receiver</button></div>
+  </header>
+  <main>
+    <section class="statusbar">
+      <span>Receiver <b id="receiverStatus">Waiting for USB Serial</b></span>
+      <span>Last packet <b id="lastPacket">—</b></span>
+      <span>Sequence <b id="sequence">—</b></span>
+      <span>GPS fix <b id="gpsFix" class="muted">No data</b></span>
+    </section>
+    <section class="metric-grid" aria-label="Telemetry values">
+      <article class="metric"><label>BAROMETRIC ALTITUDE</label><div><strong id="altitude">—</strong><small>m</small></div><span>GPS altitude <b id="gpsAltitude">—</b> m</span></article>
+      <article class="metric"><label>PRESSURE</label><div><strong id="pressure">—</strong><small>hPa</small></div><span>Atmospheric pressure</span></article>
+      <article class="metric"><label>TEMPERATURE</label><div><strong id="temperature">—</strong><small>°C</small></div><span>BMP280 sensor</span></article>
+      <article class="metric coordinates"><label>GPS POSITION</label><div><strong id="latitude">—</strong></div><span>Latitude</span><div class="coord-second"><strong id="longitude">—</strong></div><span>Longitude</span></article>
+    </section>
+    <section class="content-grid">
+      <div class="left-column">
+        <section class="panel charts-panel">
+          <div class="panel-heading"><div><span class="eyebrow">LIVE HISTORY</span><h2>Flight data</h2></div><span class="window-tag">Last 60 samples</span></div>
+          <div class="chart-row"><div class="chart-title"><b>Altitude</b><span>m</span></div><canvas id="altChart" height="100" aria-label="Altitude chart"></canvas></div>
+          <div class="chart-row"><div class="chart-title"><b>Pressure</b><span>hPa</span></div><canvas id="pressureChart" height="100" aria-label="Pressure chart"></canvas></div>
+          <div class="chart-row"><div class="chart-title"><b>Temperature</b><span>°C</span></div><canvas id="tempChart" height="100" aria-label="Temperature chart"></canvas></div>
+        </section>
+        <section class="panel orientation-panel">
+          <div class="panel-heading"><div><span class="eyebrow">INERTIAL MEASUREMENT</span><h2>Orientation</h2></div><span class="window-tag">MPU6050 · estimated</span></div>
+          <div class="angle-grid"><div><label>ROLL</label><b id="roll">—</b><small>°</small></div><div><label>PITCH</label><b id="pitch">—</b><small>°</small></div><div><label>YAW</label><b id="yaw">—</b><small>°</small></div></div>
+          <p class="hint">Complementary-filter estimate. Yaw drifts over time; this is not a navigation-grade attitude solution.</p>
+        </section>
+      </div>
+      <section class="panel attitude-panel">
+        <div class="panel-heading"><div><span class="eyebrow">3D ATTITUDE</span><h2>Vehicle view</h2></div><span class="live-dot">LIVE</span></div>
+        <div class="attitude-stage"><div class="rocket" id="rocket" aria-label="3D rocket attitude visualization">
+          <svg viewBox="0 0 120 300" role="img" aria-label="Rocket model">
+            <defs><linearGradient id="body" x1="0" x2="1"><stop stop-color="#7b8ea5"/><stop offset=".48" stop-color="#f0f5fa"/><stop offset="1" stop-color="#8496ab"/></linearGradient><linearGradient id="nose" x1="0" x2="1"><stop stop-color="#fa704e"/><stop offset=".5" stop-color="#ffb173"/><stop offset="1" stop-color="#d44a3c"/></linearGradient></defs>
+            <path d="M60 8 C50 27 38 47 38 76 L82 76 C82 47 70 27 60 8Z" fill="url(#nose)" stroke="#ffc7a2" stroke-width="2"/>
+            <path d="M38 73 L82 73 L82 232 L38 232Z" fill="url(#body)" stroke="#dce7f1" stroke-width="2"/>
+            <path d="M38 202 L14 252 L38 242Z" fill="#f06b4c" stroke="#ffab78" stroke-width="2"/><path d="M82 202 L106 252 L82 242Z" fill="#bd463c" stroke="#ffab78" stroke-width="2"/>
+            <path d="M47 232 L73 232 L68 272 L52 272Z" fill="#526579"/><path d="M52 270 L68 270 L60 296Z" fill="#ff9b5e"/>
+            <rect x="45" y="112" width="30" height="24" rx="5" fill="#263b52" stroke="#71d6da" stroke-width="3"/><circle cx="60" cy="124" r="5" fill="#73d7dc"/>
+            <path d="M38 164 H82" stroke="#e05b4b" stroke-width="4"/><text x="60" y="185" text-anchor="middle" fill="#24374b" font-size="8" font-weight="700">TELEMETRY</text>
+          </svg>
+        </div><div class="axis axis-x">X</div><div class="axis axis-y">Y</div><div class="axis axis-z">Z</div></div>
+        <div class="attitude-footer"><span>ROLL <b id="viewRoll">0°</b></span><span>PITCH <b id="viewPitch">0°</b></span><span>YAW <b id="viewYaw">0°</b></span></div>
+        <div class="notice"><span>ⓘ</span><p>Visualization is illustrative. Sensor mounting direction and calibration affect the displayed orientation.</p></div>
+      </section>
+    </section>
+    <section class="raw-row"><span>Serial input</span><code id="rawLine">No telemetry received</code></section>
+  </main>
+  <footer>Runs locally in your browser · No cloud connection · Telemetry display only</footer>
+  <script src="app.js"></script>
+</body>
+</html>
